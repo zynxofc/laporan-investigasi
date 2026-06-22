@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Investigasi: Skandal Robot Trading</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f5f0; color: #2d3436; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 400px; }
+        .nav-btn.active { border-bottom: 2px solid #2d3436; font-weight: 600; }
+        .slide-preview { aspect-ratio: 1/1; max-width: 400px; margin: auto; border: 4px solid #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Hero Header -->
+    <header class="bg-stone-900 text-stone-100 py-16 px-6 text-center shadow-xl">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-sm uppercase tracking-widest mb-4 text-stone-400">Laporan Akhir Liputan Jurnalistik Investigasi</p>
+            <h1 class="text-4xl md:text-6xl mb-6 leading-tight">Membongkar Gurita Penipuan Robot Trading & Binary Option di Indonesia</h1>
+            <div class="h-1 w-24 bg-amber-500 mx-auto mb-8"></div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm">
+                <p><strong>Penyusun:</strong> Muhammad Farid Al Ghazy</p>
+                <p><strong>NIM:</strong> 302230069</p>
+                <p><strong>Matkul:</strong> Jurnalistik Investigasi</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-stone-50 border-b border-stone-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 overflow-x-auto flex space-x-8 py-4 no-scrollbar">
+            <button onclick="showSection('pendahuluan')" class="nav-btn active whitespace-nowrap px-2 py-1 transition-all" id="btn-pendahuluan">BAB I: PENDAHULUAN</button>
+            <button onclick="showSection('metode')" class="nav-btn whitespace-nowrap px-2 py-1 transition-all" id="btn-metode">BAB II: METODE</button>
+            <button onclick="showSection('temuan')" class="nav-btn whitespace-nowrap px-2 py-1 transition-all" id="btn-temuan">BAB III: TEMUAN</button>
+            <button onclick="showSection('analisis')" class="nav-btn whitespace-nowrap px-2 py-1 transition-all" id="btn-analisis">BAB IV: ANALISIS</button>
+            <button onclick="showSection('kesimpulan')" class="nav-btn whitespace-nowrap px-2 py-1 transition-all" id="btn-kesimpulan">BAB V: KESIMPULAN</button>
+            <button onclick="showSection('instagram')" class="nav-btn whitespace-nowrap px-2 py-1 transition-all text-amber-700" id="btn-instagram">INSTAGRAM DRAFT</button>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 mt-12">
+
+        <!-- BAB I -->
+        <section id="pendahuluan" class="content-section space-y-10">
+            <div class="prose prose-stone lg:prose-xl">
+                <h2 class="text-3xl font-bold border-l-4 border-amber-500 pl-4 mb-6">BAB I: Pendahuluan</h2>
+                <p class="leading-relaxed text-lg">
+                    Skandal "Robot Trading" dan Binary Option telah menjelma menjadi kejahatan kerah putih terbesar di era digital Indonesia. Fenomena <strong>"Crazy Rich Bodong"</strong> yang memamerkan kemewahan instan di media sosial ternyata hanyalah etalase untuk menutupi mekanisme Ponzi yang sistematis. Dengan total kerugian gabungan mencapai lebih dari <strong>Rp 30 Triliun</strong>, kasus ini bukan sekadar kegagalan investasi, melainkan sindikat terorganisir yang menyasar ribuan masyarakat dari berbagai lapisan ekonomi.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-bold text-amber-700 mb-3">Rumusan Masalah</h3>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Bagaimana modus operandi manipulasi aplikasi trading palsu yang digunakan?</li>
+                        <li>Siapa aktor intelektual di balik skema Net89, DNA Pro, dan ATG?</li>
+                        <li>Bagaimana dampak psikologis dan ekonomi masif pada korban?</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-bold text-amber-700 mb-3">Fokus & Hipotesis</h3>
+                    <p class="italic text-sm">Diduga ada sindikat terstruktur yang melibatkan perusahaan broker luar negeri fiktif dan jaringan afiliator yang mendapatkan komisi dari kerugian anggota (loss sharing).</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-inner text-center">
+                <h3 class="text-xl font-semibold mb-6">Visualisasi Skala Kerugian (Taksiran Triliun Rupiah)</h3>
+                <div class="chart-container">
+                    <canvas id="lossChart"></canvas>
+                </div>
+                <p class="mt-4 text-sm text-gray-500">Sumber Data: Kompilasi Laporan Korban & Persidangan (2022-2024)</p>
+            </div>
+        </section>
+
+        <!-- BAB II -->
+        <section id="metode" class="content-section hidden space-y-8">
+            <h2 class="text-3xl font-bold border-l-4 border-amber-500 pl-4 mb-6">BAB II: Metode Investigasi</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 bg-white rounded-lg shadow-sm">
+                    <div class="text-amber-600 font-bold text-2xl mb-2">01</div>
+                    <h4 class="font-bold mb-2">Riset Dokumen</h4>
+                    <p class="text-sm">Audit silang laporan keuangan platform dengan regulasi Bappebti dan OJK.</p>
+                </div>
+                <div class="p-6 bg-white rounded-lg shadow-sm">
+                    <div class="text-amber-600 font-bold text-2xl mb-2">02</div>
+                    <h4 class="font-bold mb-2">Deep Interview</h4>
+                    <p class="text-sm">Wawancara whistleblower (mantan admin platform) dan 10 perwakilan korban.</p>
+                </div>
+                <div class="p-6 bg-white rounded-lg shadow-sm">
+                    <div class="text-amber-600 font-bold text-2xl mb-2">03</div>
+                    <h4 class="font-bold mb-2">Undercover</h4>
+                    <p class="text-sm">Menelusuri jejak digital alamat kantor fiktif yang terdaftar di luar negeri.</p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto mt-8">
+                <table class="w-full text-left bg-white rounded-lg overflow-hidden shadow-sm">
+                    <thead class="bg-stone-100">
+                        <tr>
+                            <th class="p-4">Minggu</th>
+                            <th class="p-4">Kegiatan</th>
+                            <th class="p-4">Output</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        <tr><td class="p-4">1</td><td>Pemetaan platform & aktor utama</td><td>Data Primer Awal</td></tr>
+                        <tr><td class="p-4">2</td><td>Wawancara Korban & Whistleblower</td><td>Rekaman & Bukti Transfer</td></tr>
+                        <tr><td class="p-4">3</td><td>Konfirmasi Otoritas (OJK/Polri)</td><td>Statement Resmi</td></tr>
+                        <tr><td class="p-4">4</td><td>Finalisasi Laporan</td><td>Draf Investigasi</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BAB III -->
+        <section id="temuan" class="content-section hidden space-y-10">
+            <h2 class="text-3xl font-bold border-l-4 border-amber-500 pl-4 mb-6">BAB III: Temuan Lapangan</h2>
+            
+            <div class="space-y-6">
+                <div class="bg-amber-50 p-6 rounded-xl border border-amber-200">
+                    <h3 class="text-xl font-bold text-amber-900 mb-4">Modus Operandi: "The Fake Dashboard"</h3>
+                    <p class="mb-4">Ditemukan bahwa aplikasi trading yang digunakan para korban (seperti MT4 fiktif) telah dimodifikasi (white label) untuk menampilkan keuntungan palsu secara konsisten guna memancing deposit lebih besar.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div class="bg-white p-3 rounded shadow-sm">
+                            <span class="block text-xs uppercase">Step 1</span>
+                            <span class="font-bold">Flexing</span>
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm">
+                            <span class="block text-xs uppercase">Step 2</span>
+                            <span class="font-bold">Deposit</span>
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm">
+                            <span class="block text-xs uppercase">Step 3</span>
+                            <span class="font-bold">Profit Palsu</span>
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm">
+                            <span class="block text-xs uppercase">Step 4</span>
+                            <span class="font-bold">Scam/WD Lock</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold mb-4">Aktor & Afiliator Utama</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center p-4 bg-white rounded-lg shadow-sm">
+                                <div class="w-12 h-12 bg-stone-200 rounded-full mr-4 flex items-center justify-center font-bold">IK</div>
+                                <div>
+                                    <p class="font-bold">Afiliator Binary Option</p>
+                                    <p class="text-xs text-gray-500">Modus: Promosi gaya hidup mewah untuk rekrutmen.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-4 bg-white rounded-lg shadow-sm">
+                                <div class="w-12 h-12 bg-stone-200 rounded-full mr-4 flex items-center justify-center font-bold">AA</div>
+                                <div>
+                                    <p class="font-bold">Owner Platform Robot</p>
+                                    <p class="text-xs text-gray-500">Modus: Pendiri ekosistem trading fiktif berkedok MLM.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-stone-900 text-white p-6 rounded-xl">
+                        <h4 class="font-bold mb-4 text-amber-500">Kesaksian Korban (Inisial S)</h4>
+                        <p class="italic">"Awalnya profit lancar setiap hari. Saya jual tanah untuk tambah modal ke DNA Pro. Tiba-tiba ada aturan WD harus pakai surat pernyataan, lalu website mati total. Saya kehilangan Rp 2 Miliar."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAB IV -->
+        <section id="analisis" class="content-section hidden space-y-10">
+            <h2 class="text-3xl font-bold border-l-4 border-amber-500 pl-4 mb-6">BAB IV: Analisis & Pembahasan</h2>
+            <div class="prose prose-stone max-w-none">
+                <h3 class="text-xl font-bold">1. Analisis Pencucian Uang (Money Laundering)</h3>
+                <p>Uang hasil kejahatan ini dialirkan melalui skema yang sangat rapi. Aktor intelektual menggunakan asuransi fiktif, pembelian aset kripto, hingga kepemilikan properti atas nama orang lain untuk menyamarkan aliran dana (Layering). Hal ini menyulitkan PPATK untuk melakukan pelacakan aset secara instan.</p>
+                
+                <h3 class="text-xl font-bold mt-8">2. Kelemahan Regulasi & Edukasi</h3>
+                <p>Terdapat celah antara izin usaha (SIUPL) yang disalahgunakan untuk menghimpun dana masyarakat tanpa izin OJK. Selain itu, rendahnya literasi keuangan digital membuat masyarakat mudah tergiur dengan janji "fixed income" di pasar yang secara alami bersifat fluktuatif.</p>
+                
+                <div class="bg-stone-50 p-6 rounded-xl border mt-8">
+                    <h4 class="font-bold mb-3">Dampak Sosial Masif</h4>
+                    <ul class="grid md:grid-cols-2 gap-4">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2">●</span>
+                            <span>Perceraian dan keretakan rumah tangga akibat kehilangan tabungan.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2">●</span>
+                            <span>Krisis kepercayaan terhadap institusi keuangan resmi.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAB V -->
+        <section id="kesimpulan" class="content-section hidden space-y-10">
+            <h2 class="text-3xl font-bold border-l-4 border-amber-500 pl-4 mb-6">BAB V: Kesimpulan & Rekomendasi</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="font-bold text-xl">Kesimpulan Akhir</h3>
+                    <p>Skandal ini adalah kejahatan terencana yang memanfaatkan kerentanan psikologis pasca-pandemi. Penggunaan teknologi hanyalah kedok untuk skema Ponzi klasik yang telah berevolusi menjadi sangat canggih.</p>
+                </div>
+                <div class="space-y-4 bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="font-bold text-xl text-amber-700">Rekomendasi</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong>Pemerintah:</strong> Pengetatan izin SIUPL dan audit berkala terhadap perusahaan MLM berbasis IT.</li>
+                        <li><strong>Penegak Hukum:</strong> Optimalisasi pemulihan aset (asset recovery) untuk korban secara transparan.</li>
+                        <li><strong>Masyarakat:</strong> Selalu cek legalitas di 2L (Legal & Logis) sebelum berinvestasi.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSTAGRAM SECTION -->
+        <section id="instagram" class="content-section hidden">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Instagram Content Planner</h2>
+                <p class="text-gray-600">Simulasi draf visual untuk postingan kolaborasi @lensauinponorogo</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-12 justify-center">
+                <div id="ig-slide" class="slide-preview bg-stone-900 text-white p-10 flex flex-col justify-center items-center text-center rounded-lg relative overflow-hidden">
+                    <div id="slide-content">
+                        <!-- Content injected via JS -->
+                    </div>
+                </div>
+
+                <div class="space-y-4 w-full md:w-64">
+                    <button onclick="updateSlide(0)" class="w-full text-left p-3 border rounded hover:bg-stone-100 transition">Slide 1: Judul</button>
+                    <button onclick="updateSlide(1)" class="w-full text-left p-3 border rounded hover:bg-stone-100 transition">Slide 2: Isu</button>
+                    <button onclick="updateSlide(2)" class="w-full text-left p-3 border rounded hover:bg-stone-100 transition">Slide 3: Mapping Aktor</button>
+                    <button onclick="updateSlide(3)" class="w-full text-left p-3 border rounded hover:bg-stone-100 transition">Slide 4: Temuan</button>
+                    <button onclick="updateSlide(4)" class="w-full text-left p-3 border rounded hover:bg-stone-100 transition">Slide 5: Kesimpulan</button>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-white p-6 rounded-xl border border-dashed border-stone-400">
+                <h4 class="font-bold mb-2">Caption Copy:</h4>
+                <div class="text-sm text-gray-700 bg-stone-50 p-4 rounded italic">
+                    "Uang hilang dalam sekejap, gaya hidup mewah ternyata jebakan! 🚨 Kami menelusuri bagaimana skema Robot Trading & Binary Option merampok Rp 30 Triliun dari masyarakat. <br><br>
+                    Siapa aktor dibalik layar? Bagaimana modusnya? Simak investigasi lengkapnya di slide! <br><br>
+                    #InvestigasiJurnalistik #RobotTrading #BinaryOption #UINPonorogo #KPI2023 <br><br>
+                    Collaboration with: @lensauinponorogo @sasyakhfiani"
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Stats -->
+    <footer class="fixed bottom-0 left-0 w-full bg-white border-t py-4 px-6 flex justify-between items-center text-xs text-gray-500">
+        <p>© 2026 KPI Jurnalistik Angkatan 2023</p>
+        <p>Deadline: 25 Juni 2026</p>
+    </footer>
+
+    <script>
+        // Navigation Logic
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Chart.js Configuration
+        const ctx = document.getElementById('lossChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Net89', 'ATG', 'DNA Pro', 'Fahrenheit', 'Viral Blast', 'Lainnya'],
+                datasets: [{
+                    label: 'Taksiran Kerugian (Triliun Rp)',
+                    data: [10.5, 9.2, 7.5, 5.0, 1.2, 2.0],
+                    backgroundColor: [
+                        '#d97706', '#f59e0b', '#fbbf24', '#fcd34d', '#fef3c7', '#78716c'
+                    ],
+                    borderWidth: 0,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#e5e5e5' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Instagram Slider Logic
+        const slides = [
+            {
+                title: "INVESTIGASI",
+                body: "GURITA PENIPUAN ROBOT TRADING & BINARY OPTION",
+                footer: "KPI JURNALISTIK 2023",
+                bg: "bg-stone-900"
+            },
+            {
+                title: "ISU UTAMA",
+                body: "Kerugian Rp 30 Triliun. Fenomena 'Crazy Rich Bodong' memancing korban melalui pamer harta di media sosial.",
+                footer: "1/5",
+                bg: "bg-amber-900"
+            },
+            {
+                title: "AKTOR TERLIBAT",
+                body: "Afiliator (IK, DS) dan Owner Platform (Net89, ATG). Memanfaatkan broker luar negeri fiktif.",
+                footer: "2/5",
+                bg: "bg-stone-800"
+            },
+            {
+                title: "TEMUAN KUNCI",
+                body: "Algoritma trading palsu. Keuntungan yang ditampilkan di aplikasi hanyalah angka tanpa transaksi nyata.",
+                footer: "3/5",
+                bg: "bg-amber-800"
+            },
+            {
+                title: "KESIMPULAN",
+                body: "Waspadai skema Ponzi era digital. Jangan tergiur kaya instan tanpa logika investasi.",
+                footer: "4/5",
+                bg: "bg-stone-900"
+            }
+        ];
+
+        function updateSlide(index) {
+            const container = document.getElementById('ig-slide');
+            const content = document.getElementById('slide-content');
+            const data = slides[index];
+
+            container.className = `slide-preview ${data.bg} text-white p-10 flex flex-col justify-center items-center text-center rounded-lg relative overflow-hidden transition-all duration-500`;
+            
+            content.innerHTML = `
+                <h4 class="text-amber-500 font-bold tracking-tighter text-sm mb-4">${data.title}</h4>
+                <p class="text-2xl font-bold leading-tight">${data.body}</p>
+                <p class="absolute bottom-6 text-xs text-stone-400">${data.footer}</p>
+            `;
+        }
+
+        // Initialize first slide
+        updateSlide(0);
+    </script>
+</body>
+</html>
